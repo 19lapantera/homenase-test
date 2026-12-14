@@ -70,6 +70,21 @@
   .when { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
   .note { font-style: italic; color: var(--muted); font-size: 14px; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+  .heroArt { position:relative; overflow:hidden; min-height:150px; background:linear-gradient(135deg,#3a241f,#6d2430 58%,#c8923a); }
+  .heroArt svg { position:absolute; inset:auto 0 0; width:100%; height:92px; }
+  .heroArt .big { position:relative; z-index:1; font-size:34px; }
+  .heroArt .sub { position:relative; z-index:1; color:#f7e8d5; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  button { border:1px solid var(--line); background:#171210; color:var(--text); border-radius:999px; padding:9px 13px; font:inherit; cursor:pointer; }
+  button:hover { border-color:var(--amber); }
+  .check { width:22px; height:22px; accent-color:var(--green); flex:none; }
+  li.done span:nth-child(2) { text-decoration:line-through; color:var(--muted); }
+  .relay { display:grid; gap:8px; }
+  .relay div { border-left:3px solid var(--amber); padding:8px 10px; background:rgba(255,255,255,.03); border-radius:0 12px 12px 0; }
+  .stars { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:20; }
+  .star { position:absolute; animation:fall 1.8s ease-in forwards; font-size:20px; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(260deg); opacity:0; } }
+  body.sanctuary { --bg:#0d1512; --card:#17231d; --line:#2d4638; --crimson:#7c3f58; --amber:#d9b36c; }
 </style>
 </head>
 <body>
@@ -81,17 +96,25 @@
     <p>Mark's phone view · test edition</p>
   </header>
 
+  <section class="card heroArt">
+    <h2 id="todayLine">Welcome home</h2>
+    <div class="big" id="greeting">Sanctuary loading…</div>
+    <div class="sub">Zoe built the bones. Luna brought the evening checklist. Moon added the magic.</div>
+    <div class="actions"><button id="sanctuaryBtn" type="button">Sanctuary mode</button><button id="quoteBtn" type="button">New quote</button></div>
+    <svg viewBox="0 0 600 150" aria-hidden="true"><circle cx="510" cy="58" r="34" fill="#ffe4b9"/><path fill="#241a17" d="M0 112Q160 82 330 108T600 96V150H0Z"/><path fill="#120e0d" d="M0 130Q180 108 380 128L420 124V92H405L450 58L495 92H480V124L600 118V150H0Z"/><path fill="#ffc78c" d="M438 98h11v14h-11zM464 98h11v14h-11z"/></svg>
+  </section>
+
   <section class="card">
     <h2>Fun money left this week</h2>
-    <div class="big">$142</div>
-    <div class="sub">Resets Friday. Spend it on something dumb and joyful.</div>
+    <div class="big" id="funMoney">$142</div>
+    <div class="sub">Resets Friday. Spend it on something dumb and joyful.</div><div class="actions"><button data-spend="10" type="button">Fake spend $10</button><button id="funReset" type="button">Reset fake money</button></div>
   </section>
 
   <section class="card">
     <h2>Bear's Snack Fund</h2>
-    <div class="big">$38 <span class="sub">of $100</span></div>
-    <div class="bar"><span style="width:38%"></span></div>
-    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div>
+    <div class="big"><span id="bearFund">$38</span> <span class="sub">of $100</span></div>
+    <div class="bar"><span id="bearBar" style="width:38%"></span></div>
+    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div><div class="actions"><button id="bearBtn" type="button">Add fake $1 for Bear</button></div>
   </section>
 
   <section class="card">
@@ -102,21 +125,91 @@
   </section>
 
   <section class="card">
-    <h2>House chores</h2>
+    <h2>House chores · <span id="choreCount">0 of 4 done</span></h2>
     <ul>
-      <li><span class="dot late"></span>Swap furnace filter<span class="when">3 days late</span></li>
-      <li><span class="dot soon"></span>Clean dryer lint slot<span class="when">Sat</span></li>
-      <li><span class="dot ok"></span>Test smoke alarms<span class="when">Jan 5</span></li>
-      <li><span class="dot ok"></span>Wipe down garage doors<span class="when">Feb 1</span></li>
+      <li><span class="dot late"></span><input class="check" type="checkbox" aria-label="Mark Swap furnace filter done"><span>Swap furnace filter</span><span class="when">3 days late</span></li>
+      <li><span class="dot soon"></span><input class="check" type="checkbox" aria-label="Mark Clean dryer lint slot done"><span>Clean dryer lint slot</span><span class="when">Sat</span></li>
+      <li><span class="dot ok"></span><input class="check" type="checkbox" aria-label="Mark Test smoke alarms done"><span>Test smoke alarms</span><span class="when">Jan 5</span></li>
+      <li><span class="dot ok"></span><input class="check" type="checkbox" aria-label="Mark Wipe down garage doors done"><span>Wipe down garage doors</span><span class="when">Feb 1</span></li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>Quote of the day</h2>
-    <p class="note">"Build freely. Send never without me." — Mark</p>
+    <h2>Tonight's checklist · Luna remix</h2>
+    <ul>
+      <li><input class="check tonight" type="checkbox"><span>Set out tomorrow's coffee</span><span class="when">Luna</span></li>
+      <li><input class="check tonight" type="checkbox"><span>Check both garage doors</span><span class="when">Luna</span></li>
+      <li><input class="check tonight" type="checkbox"><span>Pick a family movie</span><span class="when">Luna</span></li>
+    </ul>
+    <p class="note" id="tonightNote">Sample tasks · this browser only</p>
   </section>
 
-  <footer>Built by Zoe on GitHub Pages · Moon magic added · muthafukas yo</footer>
+  <section class="card">
+    <h2>Team relay</h2>
+    <div class="relay">
+      <div><strong>Zoe:</strong> Practice Home Base, fake data, warm phone-first design.</div>
+      <div><strong>Luna:</strong> Evening checklist demo in LifeOS Labs.</div>
+      <div><strong>Moon:</strong> One clear next move, Team pulse, interactive magic, verification.</div>
+      <div><strong>Next:</strong> Zoe + Luna, review this remix and build on it. No real records in this public repo.</div>
+    </div>
+  </section>
 
+  <section class="card">
+    <h2>Quote of the day</h2>
+    <p class="note" id="quote">"Build freely. Send never without me." — Mark</p>
+  </section>
+
+  <footer>Built by Zoe · Luna remix · Moon magic · muthafukas yo</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const now = new Date();
+$('#todayLine').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'America/Chicago'});
+const hour = Number(now.toLocaleString('en-US', {hour:'numeric', hour12:false, timeZone:'America/Chicago'}));
+$('#greeting').textContent = hour < 12 ? 'Good morning, Mark.' : hour < 18 ? 'Welcome home, Mark.' : 'Evening, Mark. Sanctuary time.';
+let fun = Number(localStorage.getItem('homebase-test-fun') || 142);
+let bear = Number(localStorage.getItem('homebase-test-bear') || 38);
+function money() {
+  $('#funMoney').textContent = '$' + fun;
+  $('#bearFund').textContent = '$' + bear;
+  $('#bearBar').style.width = Math.min(100, bear) + '%';
+  localStorage.setItem('homebase-test-fun', fun);
+  localStorage.setItem('homebase-test-bear', bear);
+}
+$$('[data-spend]').forEach(btn => btn.addEventListener('click', () => { fun = Math.max(0, fun - Number(btn.dataset.spend)); money(); }));
+$('#funReset').addEventListener('click', () => { fun = 142; money(); });
+$('#bearBtn').addEventListener('click', () => { bear = Math.min(100, bear + 1); money(); if (bear === 100) stars(); });
+function stars() {
+  const box = document.createElement('div'); box.className = 'stars';
+  for (let i = 0; i < 42; i++) {
+    const star = document.createElement('span'); star.className = 'star'; star.textContent = ['✦','🌙','🍍','★'][i % 4];
+    star.style.left = Math.random() * 100 + 'vw'; star.style.top = '-30px'; star.style.animationDelay = (Math.random() * .5) + 's';
+    box.appendChild(star);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
+}
+function refreshChecks() {
+  const chores = $$('#view-chores .check, .card .check:not(.tonight)');
+  const allChores = $$('.check:not(.tonight)');
+  allChores.forEach(box => box.closest('li').classList.toggle('done', box.checked));
+  $('#choreCount').textContent = allChores.filter(box => box.checked).length + ' of ' + allChores.length + ' done';
+  const tonight = $$('.tonight');
+  tonight.forEach(box => box.closest('li').classList.toggle('done', box.checked));
+  $('#tonightNote').textContent = tonight.every(box => box.checked) ? '🍍 Garage 47 signing off. Enjoy your night. — Luna + Moon' : 'Sample tasks · this browser only';
+  if (allChores.every(box => box.checked) && tonight.every(box => box.checked)) stars();
+}
+$$('.check').forEach(box => box.addEventListener('change', refreshChecks));
+const quotes = [
+  '"Build freely. Send never without me." — Mark',
+  '"I build systems, I am not a system." — Mark',
+  '"One clear next move beats ten open loops." — Moon',
+  '"Fake data. Real team." — Zoe + Luna + Moon'
+];
+let quoteIndex = 0;
+$('#quoteBtn').addEventListener('click', () => { quoteIndex = (quoteIndex + 1) % quotes.length; $('#quote').textContent = quotes[quoteIndex]; });
+$('#sanctuaryBtn').addEventListener('click', () => { document.body.classList.toggle('sanctuary'); stars(); });
+money(); refreshChecks();
+</script>
 </body>
 </html>
