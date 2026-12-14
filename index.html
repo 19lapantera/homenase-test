@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Base (Test)</title>
+<meta name="theme-color" content="#1b1714">
+<style>
+  :root {
+    --bg: #1b1714;
+    --card: #26201c;
+    --line: #3a312b;
+    --text: #f2ebe3;
+    --muted: #a89a8c;
+    --crimson: #b3202f;
+    --green: #6f8f5a;
+    --amber: #c8923a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    padding: max(20px, env(safe-area-inset-top)) 16px 40px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .banner {
+    background: var(--crimson);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    letter-spacing: .02em;
+  }
+  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  header p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .card h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .bar { height: 10px; background: var(--line); border-radius: 99px; margin: 12px 0 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--crimson); border-radius: 99px; }
+  ul { list-style: none; }
+  li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child { border-top: 0; padding-top: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .ok { background: var(--green); }
+  .soon { background: var(--amber); }
+  .late { background: var(--crimson); }
+  .when { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .note { font-style: italic; color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+  <div class="banner">PRACTICE COPY · ALL NUMBERS ARE FAKE</div>
+
+  <header>
+    <h1>Home Base</h1>
+    <p>Mark's phone view · test edition</p>
+  </header>
+
+  <section class="card">
+    <h2>Fun money left this week</h2>
+    <div class="big">$142</div>
+    <div class="sub">Resets Friday. Spend it on something dumb and joyful.</div>
+  </section>
+
+  <section class="card">
+    <h2>Bear's Snack Fund</h2>
+    <div class="big">$38 <span class="sub">of $100</span></div>
+    <div class="bar"><span style="width:38%"></span></div>
+    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div>
+  </section>
+
+  <section class="card">
+    <h2>House chores</h2>
+    <ul>
+      <li><span class="dot late"></span>Swap furnace filter<span class="when">3 days late</span></li>
+      <li><span class="dot soon"></span>Clean dryer lint slot<span class="when">Sat</span></li>
+      <li><span class="dot ok"></span>Test smoke alarms<span class="when">Jan 5</span></li>
+      <li><span class="dot ok"></span>Wipe down garage doors<span class="when">Feb 1</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Quote of the day</h2>
+    <p class="note">"Build freely. Send never without me." — Mark</p>
+  </section>
+
+  <footer>Built by Zoe on GitHub Pages · Change this line to test an edit</footer>
+
+</body>
+</html>
