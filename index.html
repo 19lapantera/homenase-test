@@ -3,126 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Home Base (Test)</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Base">
 <meta name="theme-color" content="#1b1714">
+<title>Home Base (Test)</title>
 <style>
   :root {
-    --bg: #1b1714;
-    --card: #26201c;
-    --line: #3a312b;
-    --text: #f2ebe3;
-    --muted: #a89a8c;
-    --crimson: #b3202f;
-    --green: #6f8f5a;
-    --amber: #c8923a;
+    --bg: #1b1714; --card: #26201c; --line: #3a312b;
+    --text: #f2ebe3; --muted: #a89a8c;
+    --crimson: #b3202f; --green: #6f8f5a; --amber: #c8923a;
+    --sky1: #3a241f; --sky2: #6d2430; --sky3: #c8923a;
+  }
+  body.sanctuary {
+    --bg: #0d1512; --card: #17231d; --line: #2d4638;
+    --crimson: #8a4a62; --amber: #d9b36c;
+    --sky1: #0b1a2a; --sky2: #1d3550; --sky3: #4b6a7d;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg); color: var(--text);
     font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-    padding: max(20px, env(safe-area-inset-top)) 16px 40px;
-    max-width: 520px;
-    margin: 0 auto;
+    padding: max(18px, env(safe-area-inset-top)) 16px 40px;
+    max-width: 520px; margin: 0 auto;
+    transition: background .6s ease;
+    -webkit-tap-highlight-color: transparent;
   }
   .banner {
-    background: var(--crimson);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    padding: 6px 10px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    letter-spacing: .02em;
+    background: var(--crimson); color: #fff; font-size: 12px; font-weight: 700;
+    text-align: center; padding: 5px 10px; border-radius: 8px; margin-bottom: 14px;
+    letter-spacing: .04em; transition: background .6s ease;
   }
-  header h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
-  header p { color: var(--muted); font-size: 14px; margin-top: 2px; }
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    margin-top: 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-top: 12px; transition: background .6s ease, border-color .6s ease;
   }
-  .card h2 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-  .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin-bottom: 8px; }
+  .big { font-size: 38px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
   .sub { color: var(--muted); font-size: 14px; }
-  .bar { height: 10px; background: var(--line); border-radius: 99px; margin: 12px 0 6px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--crimson); border-radius: 99px; }
-  ul { list-style: none; }
-  li {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--line);
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: #393471; border: 0; padding: 16px 0 0; }
+  .hero > *:not(svg) { padding: 0 18px; }
+  body.sanctuary .hero { background: #101337; }
+  #scene { display: block; width: 100%; height: 200px; margin-top: 14px; }
+  #night { opacity: 0; transition: opacity .6s; }
+  body.sanctuary #night { opacity: 1; }
+  #stars { animation: glow 3s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .45; } }
+  #windows use { transition: color .5s ease; }
+  #lights { font-size: 13px; color: #fff4e5; opacity: .85; padding: 10px 18px 14px !important; background: rgba(0,0,0,.25); }
+  #dog { width: 58px; float: right; margin: -4px 0 0 8px; }
+  #tongue { transition: opacity .3s; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero h2, .hero .sub { color: #f7e8d5; opacity: .85; }
+  .hero .greet { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+  .nextLabel { margin-top: 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #f7e8d5; opacity: .7; }
+  .next { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; margin-top: 2px; }
+  .next.swap { animation: swap .45s ease; }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Buttons */
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button {
+    border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--text);
+    border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; cursor: pointer;
   }
-  li:first-child { border-top: 0; padding-top: 0; }
+  button:active { transform: scale(.96); }
+  button:disabled { opacity: .5; }
+  button { min-height: 44px; }
+  .hero button { border-color: rgba(255,255,255,.25); }
+
+  /* Money */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .split .big { font-size: 32px; }
+  .bar { position: relative; height: 12px; background: var(--line); border-radius: 99px; margin: 22px 0 6px; }
+  .bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--crimson); border-radius: 99px; transition: width .4s ease; }
+  .bar .bear { position: absolute; top: -22px; font-size: 20px; transform: translateX(-50%) scaleX(-1); transition: left .4s ease; }
+
+  /* Chores */
+  ul { list-style: none; }
+  li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  li:first-child { border-top: 0; padding-top: 2px; }
   .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-  .ok { background: var(--green); }
+  .late { background: var(--crimson); box-shadow: 0 0 0 4px rgba(179,32,47,.18); }
   .soon { background: var(--amber); }
-  .late { background: var(--crimson); }
+  .ok { background: var(--green); }
   .when { margin-left: auto; color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .note { font-style: italic; color: var(--muted); font-size: 14px; }
-  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 24px; }
-  .heroArt { position:relative; overflow:hidden; min-height:150px; background:linear-gradient(135deg,#3a241f,#6d2430 58%,#c8923a); }
-  .heroArt svg { position:absolute; inset:auto 0 0; width:100%; height:92px; }
-  .heroArt .big { position:relative; z-index:1; font-size:34px; }
-  .heroArt .sub { position:relative; z-index:1; color:#f7e8d5; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  button { border:1px solid var(--line); background:#171210; color:var(--text); border-radius:999px; padding:9px 13px; font:inherit; cursor:pointer; }
-  button:hover { border-color:var(--amber); }
-  .check { width:22px; height:22px; accent-color:var(--green); flex:none; }
-  li.done span:nth-child(2) { text-decoration:line-through; color:var(--muted); }
-  .relay { display:grid; gap:8px; }
-  .relay div { border-left:3px solid var(--amber); padding:8px 10px; background:rgba(255,255,255,.03); border-radius:0 12px 12px 0; }
-  .stars { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:20; }
-  .star { position:absolute; animation:fall 1.8s ease-in forwards; font-size:20px; }
-  @keyframes fall { to { transform:translateY(110vh) rotate(260deg); opacity:0; } }
-  body.sanctuary { --bg:#0d1512; --card:#17231d; --line:#2d4638; --crimson:#7c3f58; --amber:#d9b36c; }
+  li.done .name { text-decoration: line-through; color: var(--muted); }
+  li.done .dot { background: var(--line); box-shadow: none; }
+  .check { width: 22px; height: 22px; accent-color: var(--green); flex: none; pointer-events: none; }
 
-  body{--muted:#c7bbaf;max-width:600px}
-  .heroArt{padding:0;background:#393471}
-  .heroArt>*:not(svg){margin:12px 18px;color:#fff4e5}
-  .heroArt .big{font:30px Georgia}
-  .heroArt #scene{position:static;display:block;height:215px}
-  .sanctuary .heroArt{background:#101337}
-  #lights{font-size:14px}
-  #dog{width:65px;float:right}
-  button{min-height:44px}
-  button:disabled{opacity:.55}
-  li.done .check+span{text-decoration:line-through;color:var(--muted)}
-  li.done .dot{background:#87ebcb}
-  #bearBar{transition:width .3s}
-  #night{opacity:0;transition:opacity .6s}
-.sanctuary #night{opacity:1}
-#stars{animation:glow 3s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:.45}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  .note { font-style: italic; color: var(--muted); font-size: 14px; margin-top: 8px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 22px; line-height: 1.7; }
 
-  @media(prefers-reduced-motion:reduce){.stars{display:none}}
+  /* Confetti */
+  .burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+  .bit { position: absolute; top: -30px; font-size: 20px; animation: fall 1.9s ease-in forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(300deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bit, .next.swap, #stars { animation: none; } .bit { display: none; } }
 </style>
 </head>
 <body>
 
   <div class="banner">PRACTICE COPY · ALL NUMBERS ARE FAKE</div>
 
-  <header>
-    <h1>Home Base</h1>
-    <p>Mark's phone view · test edition</p>
-  </header>
-
-  <section class="card heroArt">
-    <h2 id="todayLine">Welcome home</h2>
-    <div class="big" id="greeting">Sanctuary loading…</div>
-    <div class="sub">Zoe built the bones. Luna brought the evening checklist. Moon added the magic.</div>
-    <div class="actions"><button id="sanctuaryBtn" type="button">Sanctuary mode</button><button id="quoteBtn" type="button">New quote</button></div>
-<svg id="scene" viewBox="0 0 720 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Mountain cabin with four windows that light up as chores are completed">
+  <!-- 1. HERO: greeting + the ONE next move (picks itself) -->
+  <section class="card hero">
+    <h2 id="today">Today</h2>
+    <div class="greet" id="greeting">Welcome home.</div>
+    <div class="nextLabel">One clear next move</div>
+    <div class="next" id="nextMove">…</div>
+    <div class="sub" id="nextWhy"></div>
+    <div class="actions">
+      <button id="doneBtn" type="button">✓ Done</button>
+      <button id="sanctuaryBtn" type="button">🌙 Sanctuary</button>
+    </div>
+    <svg id="scene" viewBox="0 0 720 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Mountain cabin with four windows that light up as chores are completed">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#393471"/><stop offset=".37" stop-color="#ad6491"/><stop offset=".66" stop-color="#ffb57c"/></linearGradient>
 <linearGradient id="midnight" x2="0" y2="1"><stop stop-color="#101337"/><stop offset=".62" stop-color="#436094"/><stop offset="1" stop-color="#7ececd"/></linearGradient>
@@ -149,15 +145,11 @@
 <g color="#586080" id="windows"><use href="#pane" x="245" y="176"/><use href="#pane" x="295" y="176"/><use href="#pane" x="393" y="176"/><use href="#pane" x="443" y="176"/></g>
 <path fill="#171930" d="M0 209q181-8 292 71H0zm720-6q-183 7-275 77h275Z"/>
 <g fill="#161930"><use href="#pine" transform="translate(143 61) scale(2)"/><use href="#pine" transform="translate(197 136) scale(1.2)"/><use href="#pine" transform="translate(530 130) scale(1.4)"/><use href="#pine" transform="translate(601 37) scale(2.3)"/></g>
-</svg><p id="lights" aria-live="polite"></p>
+</svg>
+    <p id="lights" aria-live="polite"></p>
   </section>
 
-  <section class="card">
-    <h2>Fun money left this week</h2>
-    <div class="big" id="funMoney">$142</div>
-    <div class="sub">Friday reset demo. Spend it on something dumb and joyful.</div><div class="actions"><button data-spend="10" type="button">Fake spend $10</button><button id="funReset" type="button">Reset fake money</button></div>
-  </section>
-
+  <!-- 2. MONEY: fun money + Bear's fund side by side -->
   <section class="card">
     <svg id="dog" viewBox="0 0 80 76" aria-label="Bear" role="img">
 <path fill="#d89459" d="M10 43Q6 6 40 6T70 43Q70 69 40 69T10 43"/>
@@ -166,136 +158,219 @@
 <g fill="#201a27"><circle cx="26" cy="32" r="4"/><circle cx="54" cy="32" r="4"/><ellipse cx="40" cy="43" rx="8" ry="5"/></g>
 <path id="tongue" fill="#f17e89" d="M34 55h12v10a6 6 0 0 1-12 0Z"/>
 <path fill="none" stroke="#201a27" stroke-width="3" d="M40 44v9q-6 7-12 0m12 0q6 7 12 0"/>
-</svg><h2>Bear's Snack Fund</h2>
-    <div class="big"><span id="bearFund">$38</span> <span class="sub">of $100</span></div>
-    <div class="bar"><span id="bearBar" style="width:38%"></span></div>
-    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div><div class="actions"><button id="bearBtn" type="button">Add fake $1 for Bear</button><button id="move">Move $5 from fun money</button></div>
-  </section>
-
-  <section class="card">
-    <h2>Moon magic · One clear next move</h2>
-    <div id="next" aria-live="polite" class="big" style="font-size:28px">Swap furnace filter</div>
-    <div id="why" class="sub">It is the only late chore. Do that first, then the rest can wait their turn.</div>
-    <div class="sub" style="margin-top:10px">Team pulse: Luna money/health · Zoe systems/records · Moon execution/verification · Lily architecture/new tech</div>
-  </section>
-
-  <section class="card">
-    <h2>House chores · <span id="choreCount">0 of 4 done</span></h2>
-    <ul>
-      <li><span class="dot late"></span><input class="check" type="checkbox" aria-label="Mark Swap furnace filter done"><span>Swap furnace filter</span><span class="when">3 days late</span></li>
-      <li><span class="dot soon"></span><input class="check" type="checkbox" aria-label="Mark Clean dryer lint slot done"><span>Clean dryer lint slot</span><span class="when">Sat</span></li>
-      <li><span class="dot ok"></span><input class="check" type="checkbox" aria-label="Mark Test smoke alarms done"><span>Test smoke alarms</span><span class="when">Jan 5</span></li>
-      <li><span class="dot ok"></span><input class="check" type="checkbox" aria-label="Mark Wipe down garage doors done"><span>Wipe down garage doors</span><span class="when">Feb 1</span></li>
-    </ul>
-  </section>
-
-  <section class="card">
-    <h2>Tonight's checklist · Luna remix</h2>
-    <ul>
-      <li><input class="check tonight" type="checkbox"><span>Set out tomorrow's coffee</span><span class="when">Luna</span></li>
-      <li><input class="check tonight" type="checkbox"><span>Check both garage doors</span><span class="when">Luna</span></li>
-      <li><input class="check tonight" type="checkbox"><span>Pick a family movie</span><span class="when">Luna</span></li>
-    </ul>
-    <p class="note" id="tonightNote">Sample tasks · this browser only</p>
-  </section>
-
-  <section class="card">
-    <h2>Team relay</h2>
-    <div class="relay">
-      <div><strong>Zoe:</strong> Practice Home Base, fake data, warm phone-first design.</div>
-      <div><strong>Luna:</strong> Evening checklist, interactive cabin and Bear’s snack budget.</div>
-      <div><strong>Moon:</strong> One clear next move, Team pulse, interactive magic, verification.</div>
-      <div><strong>Next:</strong> Zoe + Luna, review this remix and build on it. No real records in this public repo.</div>
+</svg>
+    <div class="split">
+      <div>
+        <h2>Fun money</h2>
+        <div class="big" id="funMoney">$142</div>
+        <div class="sub">left this week</div>
+      </div>
+      <div>
+        <h2>Bear's fund</h2>
+        <div class="big"><span id="bearFund">$38</span></div>
+        <div class="sub">of $100 · bully stick</div>
+      </div>
+    </div>
+    <div class="bar"><div class="fill" id="bearFill"></div></div>
+    <div class="actions">
+      <button id="spendBtn" type="button">Fake spend $10</button>
+      <button id="moveBtn" type="button">Move $5 to Bear</button>
+      <button id="resetBtn" type="button">Reset</button>
     </div>
   </section>
 
+  <!-- 3. CHORES: tap a row to check it off; hero updates -->
   <section class="card">
-    <h2>Quote of the day</h2>
-    <p class="note" id="quote">"Build freely. Send never without me." — Mark</p>
+    <h2>House chores · <span id="choreCount"></span></h2>
+    <ul id="chores"></ul>
   </section>
 
-  <footer>Built by Zoe · Luna remix · Moon magic · muthafukas yo</footer>
+  <!-- 4. TONIGHT: Luna's checklist -->
+  <section class="card">
+    <h2>Tonight · Luna</h2>
+    <ul id="tonight"></ul>
+    <p class="note" id="tonightNote">Sample tasks · saved in this browser only</p>
+  </section>
+
+  <!-- 5. QUOTE -->
+  <section class="card" id="quoteCard" style="cursor:pointer">
+    <h2>Quote · tap for another</h2>
+    <p class="note" id="quote" style="margin-top:0"></p>
+  </section>
+
+  <footer>
+    Built by Zoe · Luna's cabin · Moon's next move<br>
+    muthafukas yo
+  </footer>
 
 <script>
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const now = new Date();
-$('#todayLine').textContent = now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'America/Chicago'});
-const hour = Number(now.toLocaleString('en-US', {hour:'numeric', hour12:false, timeZone:'America/Chicago'}));
-$('#greeting').textContent = hour < 12 ? 'Good morning, Mark.' : hour < 18 ? 'Welcome home, Mark.' : 'Evening, Mark. Sanctuary time.';
-let fun = Number(localStorage.getItem('homebase-test-fun') || 142);
-let bear = Number(localStorage.getItem('homebase-test-bear') || 38);
-function money() {
-  const amount = Math.min(5,fun,100-bear);
-  $('#move').disabled = amount<=0;
-  $('#move').textContent = bear>=100?'Goal reached 🐾':fun<=0?'No fun money left':'Move $'+amount+' from fun money';
-  $('#bearBtn').disabled = bear>=100;
-  $('#tongue').style.opacity = bear>38?1:0;
-  $('#funMoney').textContent = '$' + fun;
-  $('#bearFund').textContent = '$' + bear;
-  $('#bearBar').style.width = Math.min(100, bear) + '%';
-  localStorage.setItem('homebase-test-fun', fun);
-  localStorage.setItem('homebase-test-bear', bear);
-}
-$$('[data-spend]').forEach(btn => btn.addEventListener('click', () => { fun = Math.max(0, fun - Number(btn.dataset.spend)); money(); }));
-$('#funReset').addEventListener('click', () => { fun = 142; money(); });
-$('#bearBtn').addEventListener('click', () => { bear = Math.min(100, bear + 1); money(); if (bear === 100) stars(); });
-$('#move').onclick=()=>{
-  const amount=Math.min(5,fun,100-bear);
-  fun-=amount; bear+=amount; money();
-  if(bear===100) stars();
+// ---- Safe storage: never crash if the browser blocks saving (e.g. Private Browsing)
+const store = {
+  get(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-for (let i=0;i<85;i++) {
-  $('#stars').insertAdjacentHTML('beforeend', '<circle cx="'+(i*137%720)+'" cy="'+(i*i*13%105)+'" r="'+(i%5===0?1.6:.8)+'"/>');
-}
-for (let i=0;i<44;i++) {
-  const height = 50 + i*37%53;
-  $('#woods').insertAdjacentHTML('beforeend','<use href="#pine" transform="translate('+i*17+' '+(225-height)+') scale('+height/92+')"/>');
+const $ = (s) => document.querySelector(s);
+
+// ---- FAKE data (public repo: nothing real goes here)
+// daysLeft: negative = late. Lower number = more urgent.
+const CHORES = [
+  { id: 'plant',  name: 'Water the fake fern',          daysLeft: -2, why: "It's 2 days late. The fern is judging you." },
+  { id: 'remote', name: 'Find the TV remote',           daysLeft: 1,  why: 'Due tomorrow. Check the couch cushions first.' },
+  { id: 'socks',  name: 'Pair the mystery socks',       daysLeft: 6,  why: 'Due in 6 days. Nobody knows where the other ones went.' },
+  { id: 'hat',    name: 'Buy Bear a tiny party hat',    daysLeft: 20, why: 'Due in 3 weeks. Low stakes, high reward.' }
+];
+const TONIGHT = ['Set out tomorrow’s coffee', 'Charge everybody’s phones', 'Pick a family movie'];
+const QUOTES = [
+  '"Build freely. Send never without me." — Mark',
+  '"One clear next move beats ten open loops." — Moon',
+  '"Fake data. Real team." — Zoe + Luna + Moon',
+  '"Should work and did work are different sentences." — Zoe',
+  '"PINEAPPLE GARAGE 47." — Luna, verifying'
+];
+
+// ---- State
+let s = store.get('hb-test-v3', null) || { fun: 142, bear: 38, done: {}, tonight: {}, sanctuary: false, q: 0 };
+const save = () => store.set('hb-test-v3', s);
+
+// ---- Greeting by Chicago time
+function greet() {
+  const now = new Date();
+  $('#today').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Chicago' });
+  const h = Number(now.toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/Chicago' })) % 24;
+  $('#greeting').textContent = h < 12 ? 'Good morning, Mark.' : h < 18 ? 'Welcome home, Mark.' : 'Evening, Mark.';
 }
 
-function stars() {
-  const box = document.createElement('div'); box.className = 'stars';
-  for (let i = 0; i < 42; i++) {
-    const star = document.createElement('span'); star.className = 'star'; star.textContent = ['✦','🌙','🍍','★'][i % 4];
-    star.style.left = Math.random() * 100 + 'vw'; star.style.top = '-30px'; star.style.animationDelay = (Math.random() * .5) + 's';
-    box.appendChild(star);
+// ---- The signature move: the hero picks the most urgent undone chore
+function dueLabel(d) {
+  if (d < 0) return Math.abs(d) + (d === -1 ? ' day late' : ' days late');
+  if (d === 0) return 'Today';
+  if (d === 1) return 'Tomorrow';
+  if (d < 14) return 'In ' + d + ' days';
+  return 'In ' + Math.round(d / 7) + ' weeks';
+}
+function dotClass(d) { return d < 0 ? 'late' : d <= 2 ? 'soon' : 'ok'; }
+
+function renderNext(animate) {
+  const next = CHORES.filter(c => !s.done[c.id]).sort((a, b) => a.daysLeft - b.daysLeft)[0];
+  const el = $('#nextMove');
+  if (next) {
+    el.textContent = next.name;
+    $('#nextWhy').textContent = next.why;
+    $('#doneBtn').style.display = '';
+  } else {
+    el.textContent = 'Nothing. Go live your life.';
+    $('#nextWhy').textContent = 'Every chore is done. This is the whole point.';
+    $('#doneBtn').style.display = 'none';
+  }
+  if (animate) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+  return next;
+}
+
+function renderChores() {
+  const ul = $('#chores'); ul.innerHTML = '';
+  [...CHORES].sort((a, b) => a.daysLeft - b.daysLeft).forEach(c => {
+    const li = document.createElement('li');
+    li.className = s.done[c.id] ? 'done' : '';
+    li.innerHTML = `<span class="dot ${dotClass(c.daysLeft)}"></span>
+      <input class="check" type="checkbox" tabindex="-1" ${s.done[c.id] ? 'checked' : ''} aria-hidden="true">
+      <span class="name"></span><span class="when">${dueLabel(c.daysLeft)}</span>`;
+    li.querySelector('.name').textContent = c.name;
+    li.setAttribute('role', 'checkbox');
+    li.setAttribute('aria-checked', !!s.done[c.id]);
+    li.tabIndex = 0;
+    const toggle = () => toggleChore(c.id);
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    ul.appendChild(li);
+  });
+  const n = CHORES.filter(c => s.done[c.id]).length;
+  $('#choreCount').textContent = n + ' of ' + CHORES.length + ' done';
+  document.querySelectorAll('#windows use').forEach((pane, i) => { pane.style.color = CHORES[i] && s.done[CHORES[i].id] ? '#ffda87' : ''; });
+  $('#lights').textContent = n ? n + ' of 4 windows lit \u00b7 ' + (n === 4 ? 'Welcome home.' : 'Keep going.') : 'Check off a chore to light a window. \u2014 Luna';
+}
+
+function toggleChore(id) {
+  s.done[id] = !s.done[id]; save();
+  renderChores(); renderNext(true);
+  if (CHORES.every(c => s.done[c.id])) burst(['✦', '🏡', '🍍', '★']);
+}
+
+$('#doneBtn').addEventListener('click', () => {
+  const next = CHORES.filter(c => !s.done[c.id]).sort((a, b) => a.daysLeft - b.daysLeft)[0];
+  if (next) toggleChore(next.id);
+});
+
+// ---- Money
+function renderMoney() {
+  $('#funMoney').textContent = '$' + s.fun;
+  $('#bearFund').textContent = '$' + s.bear;
+  $('#bearFill').style.width = s.bear + '%';
+  $('#tongue').style.opacity = s.bear > 38 ? 1 : 0;
+  const amt = Math.min(5, s.fun, 100 - s.bear);
+  $('#moveBtn').disabled = amt <= 0;
+  $('#moveBtn').textContent = s.bear >= 100 ? 'Goal reached 🐾' : s.fun <= 0 ? 'No fun money left' : 'Move $' + amt + ' to Bear';
+}
+$('#spendBtn').addEventListener('click', () => { s.fun = Math.max(0, s.fun - 10); save(); renderMoney(); });
+$('#moveBtn').addEventListener('click', () => {
+  const was = s.bear, amt = Math.min(5, s.fun, 100 - s.bear);
+  s.fun -= amt; s.bear += amt; save(); renderMoney();
+  if (was < 100 && s.bear === 100) burst(['🦴', '🐶', '🍖', '★']);
+});
+$('#resetBtn').addEventListener('click', () => { s.fun = 142; s.bear = 38; s.done = {}; s.tonight = {}; save(); renderAll(true); });
+
+// ---- Tonight
+function renderTonight() {
+  const ul = $('#tonight'); ul.innerHTML = '';
+  TONIGHT.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.className = s.tonight[i] ? 'done' : '';
+    li.innerHTML = `<input class="check" type="checkbox" tabindex="-1" ${s.tonight[i] ? 'checked' : ''} aria-hidden="true"><span class="name"></span>`;
+    li.querySelector('.name').textContent = t;
+    li.setAttribute('role', 'checkbox'); li.setAttribute('aria-checked', !!s.tonight[i]); li.tabIndex = 0;
+    const toggle = () => {
+      s.tonight[i] = !s.tonight[i]; save(); renderTonight();
+      if (TONIGHT.every((_, j) => s.tonight[j])) burst(['🌙', '✦', '🍍']);
+    };
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    ul.appendChild(li);
+  });
+  $('#tonightNote').textContent = TONIGHT.every((_, i) => s.tonight[i])
+    ? '🍍 Garage 47 signing off. Enjoy your night. — Luna + Moon'
+    : 'Sample tasks · saved in this browser only';
+}
+
+// ---- Sanctuary mode (remembers)
+function renderSanctuary() {
+  document.body.classList.toggle('sanctuary', !!s.sanctuary);
+  $('#sanctuaryBtn').setAttribute('aria-pressed', !!s.sanctuary);
+  $('#sanctuaryBtn').textContent = s.sanctuary ? '☀️ Daytime' : '🌙 Sanctuary';
+}
+$('#sanctuaryBtn').addEventListener('click', () => { s.sanctuary = !s.sanctuary; save(); renderSanctuary(); if (s.sanctuary) burst(['✦', '🌙', '★']); });
+
+// ---- Quotes
+function renderQuote() { $('#quote').textContent = QUOTES[s.q % QUOTES.length]; }
+$('#quoteCard').addEventListener('click', () => { s.q = (s.q + 1) % QUOTES.length; save(); renderQuote(); });
+
+// ---- Confetti
+function burst(chars) {
+  const box = document.createElement('div'); box.className = 'burst';
+  for (let i = 0; i < 36; i++) {
+    const b = document.createElement('span'); b.className = 'bit';
+    b.textContent = chars[i % chars.length];
+    b.style.left = Math.random() * 100 + 'vw';
+    b.style.animationDelay = Math.random() * .5 + 's';
+    box.appendChild(b);
   }
   document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
 }
-function refreshChecks() {
 
-  const allChores = $$('.check:not(.tonight)');
-  allChores.forEach(box => box.closest('li').classList.toggle('done', box.checked));
-  $('#choreCount').textContent = allChores.filter(box => box.checked).length + ' of ' + allChores.length + ' done';
-  const next = allChores.find(box=>!box.checked);
-  $('#next').textContent = next?next.nextElementSibling.textContent:'House chores complete';
-  $('#why').textContent = !next?'Lights on. Brain off. Enjoy your night. — Luna':next===allChores[0]?'The only overdue chore. Start here.':'Next on the list · '+next.closest('li').querySelector('.when').textContent;
-  allChores.forEach((box,i)=>{
-    const badge=box.closest('li').querySelector('.when');
-    badge.dataset.due ??= badge.textContent;
-    badge.textContent=box.checked?'Done':badge.dataset.due;
-    const pane=$$('#windows use')[i];
-    if(pane) pane.style.color=box.checked?'#ffda87':'';
-  });
-  const lit=allChores.filter(box=>box.checked).length;
-  $('#lights').textContent=lit?lit+' of 4 windows lit · '+(lit===4?'Welcome home.':'Keep going.'):'Check off a house chore to light a window.';
-  const tonight = $$('.tonight');
-  tonight.forEach(box => box.closest('li').classList.toggle('done', box.checked));
-  $('#tonightNote').textContent = tonight.every(box => box.checked) ? '🍍 Garage 47 signing off. Enjoy your night. — Luna + Moon' : 'Sample tasks · this browser only';
-  if (allChores.every(box => box.checked) && tonight.every(box => box.checked)) stars();
-}
-$$('.check').forEach(box => box.addEventListener('change', refreshChecks));
-const quotes = [
-  '"Build freely. Send never without me." — Mark',
-  '"I build systems, I am not a system." — Mark',
-  '"One clear next move beats ten open loops." — Moon',
-  '"Fake data. Real team." — Zoe + Luna + Moon'
-];
-let quoteIndex = 0;
-$('#quoteBtn').addEventListener('click', () => { quoteIndex = (quoteIndex + 1) % quotes.length; $('#quote').textContent = quotes[quoteIndex]; });
-$('#sanctuaryBtn').addEventListener('click', () => { $('#sanctuaryBtn').setAttribute('aria-pressed',document.body.classList.toggle('sanctuary')); stars(); });
-$$('.tonight').forEach(box=>box.setAttribute('aria-label',box.nextElementSibling.textContent));
-money(); refreshChecks();
+// ---- Luna's cabin: stars + woods
+for (let i = 0; i < 85; i++) $('#stars').insertAdjacentHTML('beforeend', '<circle cx="' + (i*137%720) + '" cy="' + (i*i*13%105) + '" r="' + (i%5===0 ? 1.6 : .8) + '"/>');
+for (let i = 0; i < 44; i++) { const h = 50 + i*37%53; $('#woods').insertAdjacentHTML('beforeend', '<use href="#pine" transform="translate(' + i*17 + ' ' + (225-h) + ') scale(' + h/92 + ')"/>'); }
+
+function renderAll(animate) { greet(); renderSanctuary(); renderNext(animate); renderChores(); renderMoney(); renderTonight(); renderQuote(); }
+renderAll(false);
 </script>
 </body>
 </html>
