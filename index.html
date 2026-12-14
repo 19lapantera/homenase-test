@@ -85,6 +85,27 @@
   .star { position:absolute; animation:fall 1.8s ease-in forwards; font-size:20px; }
   @keyframes fall { to { transform:translateY(110vh) rotate(260deg); opacity:0; } }
   body.sanctuary { --bg:#0d1512; --card:#17231d; --line:#2d4638; --crimson:#7c3f58; --amber:#d9b36c; }
+
+  body{--muted:#c7bbaf;max-width:600px}
+  .heroArt{padding:0;background:#393471}
+  .heroArt>*:not(svg){margin:12px 18px;color:#fff4e5}
+  .heroArt .big{font:30px Georgia}
+  .heroArt #scene{position:static;display:block;height:215px}
+  .sanctuary .heroArt{background:#101337}
+  #lights{font-size:14px}
+  #dog{width:65px;float:right}
+  button{min-height:44px}
+  button:disabled{opacity:.55}
+  li.done .check+span{text-decoration:line-through;color:var(--muted)}
+  li.done .dot{background:#87ebcb}
+  #bearBar{transition:width .3s}
+  #night{opacity:0;transition:opacity .6s}
+.sanctuary #night{opacity:1}
+#stars{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media(prefers-reduced-motion:reduce){.stars{display:none}}
 </style>
 </head>
 <body>
@@ -101,26 +122,60 @@
     <div class="big" id="greeting">Sanctuary loading…</div>
     <div class="sub">Zoe built the bones. Luna brought the evening checklist. Moon added the magic.</div>
     <div class="actions"><button id="sanctuaryBtn" type="button">Sanctuary mode</button><button id="quoteBtn" type="button">New quote</button></div>
-    <svg viewBox="0 0 600 150" aria-hidden="true"><circle cx="510" cy="58" r="34" fill="#ffe4b9"/><path fill="#241a17" d="M0 112Q160 82 330 108T600 96V150H0Z"/><path fill="#120e0d" d="M0 130Q180 108 380 128L420 124V92H405L450 58L495 92H480V124L600 118V150H0Z"/><path fill="#ffc78c" d="M438 98h11v14h-11zM464 98h11v14h-11z"/></svg>
+<svg id="scene" viewBox="0 0 720 280" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Mountain cabin with four windows that light up as chores are completed">
+<defs>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#393471"/><stop offset=".37" stop-color="#ad6491"/><stop offset=".66" stop-color="#ffb57c"/></linearGradient>
+<linearGradient id="midnight" x2="0" y2="1"><stop stop-color="#101337"/><stop offset=".62" stop-color="#436094"/><stop offset="1" stop-color="#7ececd"/></linearGradient>
+<g id="pine"><path d="M0 0l-13 32h6l-14 25h9l-16 28h56L12 57h9L7 32h6Z"/><path d="M-3 80h6v16h-6z"/></g>
+<g id="pane"><rect width="32" height="38" fill="currentColor" stroke="#16182e" stroke-width="5"/><path d="M16 0v38M0 18h32" stroke="#232039" stroke-width="3"/></g>
+</defs>
+<path fill="url(#sunset)" d="M0 0h720v280H0z"/><path id="night" fill="url(#midnight)" d="M0 0h720v280H0z"/>
+<g id="stars" fill="#fff6da"></g>
+<g fill="#ffefc8"><circle cx="246" cy="63" r="47" opacity=".11"/><circle cx="246" cy="63" r="36" opacity=".15"/><circle cx="246" cy="63" r="26"/></g>
+<path fill="#644974" d="M0 150L104 52l102 95 95-45 97 45L533 79l42 36 68-65 77 75v100H0Z"/>
+<path fill="#ebacc0" d="M63 91l41-39 40 38-30-15-12 11-7-12zm433 7 37-19 29 24-27-12-7 9-6-9z"/>
+<path fill="#403862" d="M0 85l145 66 77-27 101 60 137-43 85 14 175-70v180H0Z"/>
+<g id="woods" fill="#272846"></g>
+<path fill="#51486c" d="M0 198q170 42 350 20t370-15v77H0Z"/>
+<path fill="#bda3bf" d="M372 224q-130 19-50 29t-3 27h88q47-25-37-30t16-26"/>
+<path fill="#3c3047" d="M230 160h260v68H230zM260 147v-45h17v45"/>
+<path fill="#1a1934" d="M207 170l52-52h202l52 52z"/>
+<path stroke="#f0af9c" stroke-width="5" fill="none" d="M210 166l49-48h202l49 48"/>
+<path fill="#58405a" d="M310 220v-61l50-59 50 59v61z"/>
+<path fill="none" stroke="#1c1b36" stroke-width="13" d="M297 165l63-70 63 70"/>
+<path fill="none" stroke="#ffd1a2" stroke-width="4" d="M294 160l66-74 66 74"/>
+<circle fill="#ffce87" cx="360" cy="139" r="10"/>
+<path fill="#201e35" d="M341 228v-64h38v64z"/><path fill="#e59363" d="M347 170h26v58h-26z"/><circle cx="367" cy="201" r="2"/>
+<g color="#586080" id="windows"><use href="#pane" x="245" y="176"/><use href="#pane" x="295" y="176"/><use href="#pane" x="393" y="176"/><use href="#pane" x="443" y="176"/></g>
+<path fill="#171930" d="M0 209q181-8 292 71H0zm720-6q-183 7-275 77h275Z"/>
+<g fill="#161930"><use href="#pine" transform="translate(143 61) scale(2)"/><use href="#pine" transform="translate(197 136) scale(1.2)"/><use href="#pine" transform="translate(530 130) scale(1.4)"/><use href="#pine" transform="translate(601 37) scale(2.3)"/></g>
+</svg><p id="lights" aria-live="polite"></p>
   </section>
 
   <section class="card">
     <h2>Fun money left this week</h2>
     <div class="big" id="funMoney">$142</div>
-    <div class="sub">Resets Friday. Spend it on something dumb and joyful.</div><div class="actions"><button data-spend="10" type="button">Fake spend $10</button><button id="funReset" type="button">Reset fake money</button></div>
+    <div class="sub">Friday reset demo. Spend it on something dumb and joyful.</div><div class="actions"><button data-spend="10" type="button">Fake spend $10</button><button id="funReset" type="button">Reset fake money</button></div>
   </section>
 
   <section class="card">
-    <h2>Bear's Snack Fund</h2>
+    <svg id="dog" viewBox="0 0 80 76" aria-label="Bear" role="img">
+<path fill="#d89459" d="M10 43Q6 6 40 6T70 43Q70 69 40 69T10 43"/>
+<path fill="#874738" d="M26 8Q5-4 2 30T26 8M54 8Q75-4 78 30T54 8"/>
+<ellipse fill="#ffdbab" cx="40" cy="51" rx="22" ry="16"/>
+<g fill="#201a27"><circle cx="26" cy="32" r="4"/><circle cx="54" cy="32" r="4"/><ellipse cx="40" cy="43" rx="8" ry="5"/></g>
+<path id="tongue" fill="#f17e89" d="M34 55h12v10a6 6 0 0 1-12 0Z"/>
+<path fill="none" stroke="#201a27" stroke-width="3" d="M40 44v9q-6 7-12 0m12 0q6 7 12 0"/>
+</svg><h2>Bear's Snack Fund</h2>
     <div class="big"><span id="bearFund">$38</span> <span class="sub">of $100</span></div>
     <div class="bar"><span id="bearBar" style="width:38%"></span></div>
-    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div><div class="actions"><button id="bearBtn" type="button">Add fake $1 for Bear</button></div>
+    <div class="sub">Goal: one (1) premium bully stick. He knows. He's watching.</div><div class="actions"><button id="bearBtn" type="button">Add fake $1 for Bear</button><button id="move">Move $5 from fun money</button></div>
   </section>
 
   <section class="card">
     <h2>Moon magic · One clear next move</h2>
-    <div class="big" style="font-size:28px">Swap furnace filter</div>
-    <div class="sub">It is the only late chore. Do that first, then the rest can wait their turn.</div>
+    <div id="next" aria-live="polite" class="big" style="font-size:28px">Swap furnace filter</div>
+    <div id="why" class="sub">It is the only late chore. Do that first, then the rest can wait their turn.</div>
     <div class="sub" style="margin-top:10px">Team pulse: Luna money/health · Zoe systems/records · Moon execution/verification · Lily architecture/new tech</div>
   </section>
 
@@ -148,7 +203,7 @@
     <h2>Team relay</h2>
     <div class="relay">
       <div><strong>Zoe:</strong> Practice Home Base, fake data, warm phone-first design.</div>
-      <div><strong>Luna:</strong> Evening checklist demo in LifeOS Labs.</div>
+      <div><strong>Luna:</strong> Evening checklist, interactive cabin and Bear’s snack budget.</div>
       <div><strong>Moon:</strong> One clear next move, Team pulse, interactive magic, verification.</div>
       <div><strong>Next:</strong> Zoe + Luna, review this remix and build on it. No real records in this public repo.</div>
     </div>
@@ -171,6 +226,11 @@ $('#greeting').textContent = hour < 12 ? 'Good morning, Mark.' : hour < 18 ? 'We
 let fun = Number(localStorage.getItem('homebase-test-fun') || 142);
 let bear = Number(localStorage.getItem('homebase-test-bear') || 38);
 function money() {
+  const amount = Math.min(5,fun,100-bear);
+  $('#move').disabled = amount<=0;
+  $('#move').textContent = bear>=100?'Goal reached 🐾':fun<=0?'No fun money left':'Move $'+amount+' from fun money';
+  $('#bearBtn').disabled = bear>=100;
+  $('#tongue').style.opacity = bear>38?1:0;
   $('#funMoney').textContent = '$' + fun;
   $('#bearFund').textContent = '$' + bear;
   $('#bearBar').style.width = Math.min(100, bear) + '%';
@@ -180,6 +240,19 @@ function money() {
 $$('[data-spend]').forEach(btn => btn.addEventListener('click', () => { fun = Math.max(0, fun - Number(btn.dataset.spend)); money(); }));
 $('#funReset').addEventListener('click', () => { fun = 142; money(); });
 $('#bearBtn').addEventListener('click', () => { bear = Math.min(100, bear + 1); money(); if (bear === 100) stars(); });
+$('#move').onclick=()=>{
+  const amount=Math.min(5,fun,100-bear);
+  fun-=amount; bear+=amount; money();
+  if(bear===100) stars();
+};
+for (let i=0;i<85;i++) {
+  $('#stars').insertAdjacentHTML('beforeend', '<circle cx="'+(i*137%720)+'" cy="'+(i*i*13%105)+'" r="'+(i%5===0?1.6:.8)+'"/>');
+}
+for (let i=0;i<44;i++) {
+  const height = 50 + i*37%53;
+  $('#woods').insertAdjacentHTML('beforeend','<use href="#pine" transform="translate('+i*17+' '+(225-height)+') scale('+height/92+')"/>');
+}
+
 function stars() {
   const box = document.createElement('div'); box.className = 'stars';
   for (let i = 0; i < 42; i++) {
@@ -190,10 +263,22 @@ function stars() {
   document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
 }
 function refreshChecks() {
-  const chores = $$('#view-chores .check, .card .check:not(.tonight)');
+
   const allChores = $$('.check:not(.tonight)');
   allChores.forEach(box => box.closest('li').classList.toggle('done', box.checked));
   $('#choreCount').textContent = allChores.filter(box => box.checked).length + ' of ' + allChores.length + ' done';
+  const next = allChores.find(box=>!box.checked);
+  $('#next').textContent = next?next.nextElementSibling.textContent:'House chores complete';
+  $('#why').textContent = !next?'Lights on. Brain off. Enjoy your night. — Luna':next===allChores[0]?'The only overdue chore. Start here.':'Next on the list · '+next.closest('li').querySelector('.when').textContent;
+  allChores.forEach((box,i)=>{
+    const badge=box.closest('li').querySelector('.when');
+    badge.dataset.due ??= badge.textContent;
+    badge.textContent=box.checked?'Done':badge.dataset.due;
+    const pane=$$('#windows use')[i];
+    if(pane) pane.style.color=box.checked?'#ffda87':'';
+  });
+  const lit=allChores.filter(box=>box.checked).length;
+  $('#lights').textContent=lit?lit+' of 4 windows lit · '+(lit===4?'Welcome home.':'Keep going.'):'Check off a house chore to light a window.';
   const tonight = $$('.tonight');
   tonight.forEach(box => box.closest('li').classList.toggle('done', box.checked));
   $('#tonightNote').textContent = tonight.every(box => box.checked) ? '🍍 Garage 47 signing off. Enjoy your night. — Luna + Moon' : 'Sample tasks · this browser only';
@@ -208,7 +293,8 @@ const quotes = [
 ];
 let quoteIndex = 0;
 $('#quoteBtn').addEventListener('click', () => { quoteIndex = (quoteIndex + 1) % quotes.length; $('#quote').textContent = quotes[quoteIndex]; });
-$('#sanctuaryBtn').addEventListener('click', () => { document.body.classList.toggle('sanctuary'); stars(); });
+$('#sanctuaryBtn').addEventListener('click', () => { $('#sanctuaryBtn').setAttribute('aria-pressed',document.body.classList.toggle('sanctuary')); stars(); });
+$$('.tonight').forEach(box=>box.setAttribute('aria-label',box.nextElementSibling.textContent));
 money(); refreshChecks();
 </script>
 </body>
